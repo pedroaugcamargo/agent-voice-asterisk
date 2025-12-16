@@ -1,0 +1,85 @@
+version: '3.8'
+
+services: 
+  agent-voice-asterisk:
+    build:
+      context: .
+      dockerfile: Dockerfile.asterisk
+    image: agent-voice-asterisk:latest
+    restart: unless-stopped
+    networks:
+      - asterisk_network
+    ports:
+      - "12000-12050:12000-12050/udp"
+      - "5060:5060/udp"
+    configs:
+      - source: asterisk_pjsip_conf
+        target: /etc/asterisk/pjsip.conf
+        mode: 0444
+      - source: asterisk_http_conf
+        target: /etc/asterisk/http.conf
+        mode: 0444
+      - source: asterisk_extensions_conf
+        target: /etc/asterisk/extensions.conf
+        mode: 0444
+      - source: asterisk_ari_conf
+        target: /etc/asterisk/ari.conf
+        mode: 0444
+      - source: asterisk_rtp_conf
+        target: /etc/asterisk/rtp.conf
+        mode: 0444
+      - source: asterisk_manager_conf
+        target: /etc/asterisk/manager.conf
+        mode: 0444
+      - source: asterisk_indications_conf
+        target: /etc/asterisk/indications.conf
+        mode: 0444
+      - source: asterisk_logger_conf
+        target: /etc/asterisk/logger.conf
+        mode: 0444
+      - source: asterisk_asterisk_conf
+        target: /etc/asterisk/asterisk.conf
+        mode: 0444
+      - source: asterisk_codecs_conf
+        target: /etc/asterisk/codecs.conf
+        mode: 0444
+    volumes:
+      - /root/agent-voice-asterisk/.env.production:/app/.env.production
+      - /root/agent-voice-asterisk/server/asterisk/sounds/office-ambient.wav:/var/lib/asterisk/sounds/office-ambient.wav:ro
+    deploy:
+      mode: replicated
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == manager
+      restart_policy:
+        condition: on-failure
+        delay: 10s
+        max_attempts: 5 
+
+networks:
+  asterisk_network:
+    external: true
+    name: asterisk_network
+
+configs:
+  asterisk_pjsip_conf:
+    file: server/asterisk/conf/pjsip.conf
+  asterisk_http_conf:
+    file: server/asterisk/conf/http.conf
+  asterisk_extensions_conf: 
+    file: server/asterisk/conf/extensions.conf
+  asterisk_ari_conf:
+    file: server/asterisk/conf/ari.conf
+  asterisk_rtp_conf:
+    file: server/asterisk/conf/rtp.conf
+  asterisk_manager_conf:
+    file: server/asterisk/conf/manager.conf
+  asterisk_indications_conf:
+    file: server/asterisk/conf/indications.conf
+  asterisk_logger_conf:
+    file: server/asterisk/conf/logger.conf
+  asterisk_asterisk_conf:
+    file: server/asterisk/conf/asterisk.conf
+  asterisk_codecs_conf:
+    file: server/asterisk/conf/codecs.conf
