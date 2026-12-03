@@ -29,7 +29,7 @@ npm install
 
 To make outbound calls, you need to configure your Zadarma credentials in the Asterisk configuration:
 
-**File: `conf/pjsip.conf`**
+**File:** `conf/pjsip.conf`
 
 Replace the following placeholders with your Zadarma account credentials:
 
@@ -37,6 +37,7 @@ Replace the following placeholders with your Zadarma account credentials:
 - `YOUR_PASSWORD_ZARDANA` → Your Zadarma SIP password (found in your Zadarma dashboard)
 
 **Lines to update:**
+
 - Line 19: Login comment
 - Line 20: Password comment
 - Line 34: `from_user=YOUR_CODE_ZARDANA`
@@ -46,6 +47,7 @@ Replace the following placeholders with your Zadarma account credentials:
 - Line 67: `contact_user=YOUR_CODE_ZARDANA`
 
 **Example:**
+
 ```ini
 # Before
 username=YOUR_CODE_ZARDANA
@@ -104,6 +106,7 @@ npm start
 ```
 
 The system will:
+
 - Connect to Asterisk ARI
 - Connect to Redis
 - Start listening for call jobs
@@ -208,6 +211,7 @@ Currently, the system saves call recordings locally to the file system:
 The recording service (`src/services/recording/recordingService.js`) is designed to support enterprise features that have been removed from this open-source version:
 
 **Database Integration:**
+
 - Call metadata storage (duration, timestamps, participants)
 - Full conversation transcriptions
 - Call status and results tracking
@@ -215,6 +219,7 @@ The recording service (`src/services/recording/recordingService.js`) is designed
 - Relationship tracking (accounts, leads, opportunities)
 
 **Cloud Storage (S3):**
+
 - Automatic upload of recordings to AWS S3 or compatible storage
 - Audio format conversion (WAV to MP3)
 - Secure URL generation for playback
@@ -228,6 +233,7 @@ The recording service (`src/services/recording/recordingService.js`) is designed
 4. **Update Imports**: Add database and S3 service imports back to `recordingService.js`
 
 Example database schema fields:
+
 ```javascript
 CallRecording: {
   channelId, sessionUuid, phoneNumber,
@@ -251,11 +257,10 @@ If you're having trouble making outbound calls:
 3. **Test SIP registration**: Look for `zadarma_reg` registration success in Asterisk logs
 4. **Firewall**: Ensure UDP port 5060 is open for SIP signaling
 
-
 ## License
 
 MIT
 
 ## Author
 
-Pedro Ferri
+Pedro Camargo

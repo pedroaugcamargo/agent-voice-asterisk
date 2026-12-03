@@ -27,7 +27,7 @@
     "nodejs",
     "automation"
   ],
-  "author": "Pedro Ferri",
+  "author": "Pedro Camargo",
   "license": "MIT",
   "dependencies": {
     "ari-client": "^2.2.0",
