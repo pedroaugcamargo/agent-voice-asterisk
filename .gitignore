@@ -6,8 +6,8 @@ yarn-error.log*
 
 # Arquivos de ambiente
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
 
 # Logs
 logs
@@ -27,5 +27,3 @@ Thumbs.db
 # Build
 dist/
 build/
-
-node_modules/

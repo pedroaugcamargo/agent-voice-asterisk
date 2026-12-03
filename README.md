@@ -60,7 +60,15 @@ password=mySecurePassword123
 
 ### 3. Configure Environment
 
-Create a `.env` file in the project root:
+Copy the example environment file and fill in your values:
+
+```bash
+cp .env.example .env
+```
+
+Set the AMI secret in `conf/manager.conf` by replacing `YOUR_AMI_SECRET` with your Asterisk Manager password.
+
+Example of the main variables:
 
 ```env
 # Asterisk ARI
